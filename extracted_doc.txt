@@ -1,0 +1,243 @@
+Ứng dụng trí tuệ nhân tạo (AI) và khai phá dữ liệu trong hoạt động kinh doanh của Uber
+PHẦN 1. GIỚI THIỆU DOANH NGHIỆP VÀ BÀI TOÁN KINH DOANH
+Slide 1. Trang bìa
+Tên đề tài: Ứng dụng trí tuệ nhân tạo (AI) và khai phá dữ liệu trong hoạt động kinh doanh của Uber
+Thông tin cần có:
+Khai phá dữ liệu
+Nguyễn Ngọc Dung
+Tên thành viên nhóm
+A51949 – Lê Đức Trọng
+A51324 – Mai Đức Anh
+A51349 – Phùng Hữu Hoàng
+A51635 – Nguyễn Dũng Tiến
+Slide 2. Giới thiệu tổng quan về Uber
+Uber là doanh nghiệp công nghệ cung cấp nền tảng kết nối hành khách với tài xế.
+Hoạt động kinh doanh chính:
+Dịch vụ gọi xe.
+Giao đồ ăn Uber Eats.
+Vận chuyển và giao hàng.
+Đặc điểm mô hình kinh doanh:
+Kết nối cung và cầu theo thời gian thực.
+Phụ thuộc vào vị trí địa lý.
+Nhu cầu thay đổi theo giờ, ngày và khu vực.
+Cần xử lý lượng lớn dữ liệu liên tục.
+Điểm cần nhấn mạnh khi thuyết trình: Uber không chỉ là một ứng dụng đặt xe. Đây còn là một nền tảng vận hành dựa trên dữ liệu, cần đưa ra quyết định nhanh về việc kết nối tài xế, hành khách, giá chuyến đi và thời gian di chuyển.
+Slide 3. Những bài toán kinh doanh Uber cần giải quyết
+Dự báo nhu cầu gọi xe: Uber cần biết khu vực nào, thời điểm nào có nhiều người đặt xe để chủ động điều phối tài xế.
+Phân bổ tài xế: Làm thế nào để tài xế được bố trí gần khu vực có nhu cầu, tránh tình trạng nơi thừa xe, nơi thiếu xe?
+Điều chỉnh giá theo cung – cầu: Khi nhu cầu tăng nhưng số lượng tài xế không đủ, Uber cần cơ chế cân bằng thị trường.
+Dự đoán thời gian đến (ETA): Cần ước tính thời gian tài xế đến đón khách và thời gian hoàn thành chuyến đi.
+Câu chuyển tiếp: Để giải quyết các bài toán trên, Uber khai thác dữ liệu từ hoạt động của nền tảng và sử dụng các mô hình dự báo, tối ưu hóa, học máy.
+PHẦN 2. DỮ LIỆU VÀ CÁC KỸ THUẬT AI UBER SỬ DỤNG
+Slide 4. Uber thu thập và sử dụng những dữ liệu nào?
+Nhóm dữ liệu
+Ví dụ
+Mục đích
+Dữ liệu vị trí
+Latitude, Longitude, GPS
+Xác định vị trí tài xế và khách
+Dữ liệu thời gian
+Giờ, ngày, tháng
+Phân tích quy luật nhu cầu
+Dữ liệu chuyến đi
+Số chuyến, điểm đón, điểm đến
+Phân tích hoạt động
+Dữ liệu tài xế
+Số xe hoạt động, trạng thái sẵn sàng
+Điều phối phương tiện
+Dữ liệu giao thông
+Tốc độ, tình trạng đường
+Dự đoán thời gian di chuyển
+Dữ liệu ứng dụng
+Lượt tìm kiếm, yêu cầu đặt xe
+Phân tích hành vi và nhu cầu
+Lưu ý khi thuyết trình: Đây là các nhóm dữ liệu có liên quan đến những hệ thống vận hành và Machine Learning của Uber.
+Slide 5. Quy trình Uber ứng dụng AI vào kinh doanh
+Trình bày theo 6 bước:
+Thu thập dữ liệu: GPS, thời gian, chuyến đi, tài xế và giao thông.
+Tiền xử lý: Loại bỏ dữ liệu lỗi, xử lý dữ liệu thiếu, chuẩn hóa.
+Khai phá dữ liệu: Tìm quy luật về thời gian, vị trí và nhu cầu.
+Huấn luyện mô hình: Sử dụng Machine Learning để dự báo và phân loại.
+Triển khai: Tích hợp mô hình vào hệ thống vận hành Uber.
+Giám sát: Đánh giá độ chính xác và cập nhật mô hình khi dữ liệu thay đổi.
+Nguồn minh chứng: Uber công bố nền tảng Machine Learning Michelangelo hỗ trợ toàn bộ quy trình từ quản lý dữ liệu, huấn luyện, đánh giá, triển khai đến giám sát mô hình. Theo tài liệu chính thức từ Uber Engineering (2025), Michelangelo hiện vận hành hơn 400 trường hợp sử dụng ML đang hoạt động, thực thi hơn 20.000 công việc huấn luyện mỗi tháng và phục vụ hơn 15 triệu dự đoán thời gian thực mỗi giây tại thời điểm cao điểm . Nền tảng này cũng tích hợp các cơ chế bảo vệ tự động như kiểm tra schema, giám sát drift dữ liệu và tự động rollback khi phát hiện bất thường .
+Slide 6. Những kỹ thuật AI và khai phá dữ liệu được ứng dụng
+Kỹ thuật
+Ứng dụng trong bài toán Uber
+Thuật toán minh họa
+Classification
+Phân loại nhu cầu
+Random Forest
+Clustering
+Phân nhóm khu vực đón khách
+K-Means
+Association Rules
+Tìm mối liên hệ giữa thời gian và khu vực
+Apriori
+Anomaly Detection
+Phát hiện biến động bất thường
+Isolation Forest
+Giải thích từng kỹ thuật:
+Classification: Dự đoán nhu cầu ngày tiếp theo thuộc nhóm thấp, trung bình hay cao.
+Clustering: Gom các điểm đón khách có vị trí gần nhau thành các cụm.
+Association Rules: Tìm những quy luật thường xuyên xuất hiện cùng nhau, ví dụ một khung giờ và một nhóm khu vực.
+Anomaly Detection: Tìm các ngày có số lượt đón khách tăng hoặc giảm bất thường.
+Lưu ý: Đây là bộ kỹ thuật được đề xuất để nghiên cứu dữ liệu Uber. Không nên khẳng định Uber triển khai chính xác cả bốn thuật toán Random Forest, K-Means, Apriori và Isolation Forest trong hệ thống thương mại của mình. Tuy nhiên, Uber thực sự sử dụng các nguyên lý tương tự trong hệ thống thực tế: phân loại và dự báo nhu cầu (demand forecasting), gom cụm không gian (geospatial hexagon aggregation), phát hiện bất thường (anomaly detection trong fraud prevention) .
+Slide 7. Những ứng dụng AI thực tế tại Uber
+Gợi ý và xếp hạng nhà hàng – Uber Eats: Mô hình Machine Learning xếp hạng nhà hàng và món ăn dựa trên dữ liệu lịch sử và thông tin phiên sử dụng hiện tại. Uber Eats đã chuyển dịch từ mô hình DLRM truyền thống sang kiến trúc kết hợp transformer để nắm bắt chuỗi hành vi người dùng, sau đó tiến tới mô hình generative recommender (GenRec) với cách tiếp cận listwise, giảm độ phức tạp tính toán xuống còn khoảng 1/T so với trước .
+Dự đoán thời gian đến – ETA: DeepETA kết hợp mô hình định tuyến với Machine Learning để hiệu chỉnh dự đoán dựa trên kết quả di chuyển thực tế, dữ liệu không gian, thời gian và giao thông. DeepETA sử dụng kiến trúc deep neural network với geospatial embeddings (quantize tọa độ và hash lookup O(1)) và asymmetric Huber loss để cân bằng giữa dự đoán sớm và muộn, đáp ứng yêu cầu độ trễ vài mili giây .
+Định giá linh hoạt – Surge Pricing: Giá được điều chỉnh theo tình trạng cung – cầu tại từng khu vực, nhằm khuyến khích tài xế đến khu vực có nhu cầu cao. Hệ thống tự động tăng giá khi nhu cầu vượt quá số xe hiện có, và giá trở lại bình thường ngay khi đủ xe . Cơ chế này giúp tăng số lượng tài xế trực tuyến trong giờ cao điểm, từ đó cải thiện độ tin cậy của dịch vụ .
+Ghép tài xế với hành khách: Thuật toán đánh giá các phương án ghép cặp dựa trên vị trí, khoảng cách, điểm đến, điều kiện giao thông và dữ liệu lịch sử để tối ưu hóa hiệu quả kết nối và giảm tổng thời gian chờ .
+Dự báo giao thông thời gian thực: DeepETT (Deep Estimated Travel Time) là hệ thống dự báo giao thông dùng graph-aware transformer, cải thiện độ chính xác ETA cho các chuyến đi dài thêm 6% .
+Nguồn chính thức: Uber Engineering Blog về DeepETA, Surge Pricing, Uber Eats Recommendation, Traffic Forecasting và Matching algorithms.
+Slide 8. Lịch sử triển khai Machine Learning tại Uber
+2010–2014: Phát triển nền tảng gọi xe dựa trên dữ liệu. Uber phát triển các thuật toán điều phối và tối ưu hóa hoạt động.
+2015: Bắt đầu xây dựng Michelangelo. Uber bắt đầu phát triển nền tảng Machine Learning nội bộ vào giữa năm 2015.
+2016: Michelangelo được giới thiệu và bắt đầu vận hành. Nền tảng ML nội bộ trở thành cơ sở triển khai các mô hình học máy trên quy mô lớn .
+2017–2018: Mở rộng ứng dụng ML. Uber công bố Michelangelo và mô tả nhiều trường hợp ứng dụng trong hoạt động kinh doanh, bao gồm dự báo nhu cầu cực đoan bằng LSTM (mô hình mới cải thiện SMAPE 14,09% so với LSTM cơ bản và hơn 25% so với mô hình chuỗi thời gian cổ điển) .
+2024–2025: Phát triển và mở rộng AI. Uber công bố các ứng dụng ML trên nhiều lĩnh vực và nghiên cứu ứng dụng Reinforcement Learning cho bài toán cân bằng thị trường. Michelangelo 2.0 hỗ trợ đầy đủ Deep Learning với TensorFlow, PyTorch, Horovod trên Ray, và tích hợp Triton inference server; tỷ lệ áp dụng DL trong các dự án tier-1 tăng từ gần 0 lên hơn 60% . Năm 2025, Uber tích hợp Integrated Gradients vào Michelangelo để giải thích mô hình deep learning ở quy mô lớn .
+PHẦN 3. THỰC NGHIỆM PHÂN TÍCH DỮ LIỆU UBER BẰNG GOOGLE COLAB
+Slide 9. Giới thiệu bộ dữ liệu thực nghiệm
+Nguồn dữ liệu: GitHub fivethirtyeight/uber-tlc-foil-response, được FiveThirtyEight lấy từ NYC Taxi & Limousine Commission qua Freedom of Information Law request.
+Bộ dữ liệu sử dụng trong thực nghiệm bao gồm:
+Dữ liệu
+Thời gian
+Nội dung
+Uber raw data Apr–Sep 2014
+04–09/2014
+Các điểm đón khách (6 file)
+Uber FOIL Jan–Feb 2015
+01–02/2015
+Số xe hoạt động và số chuyến
+Kết quả đọc dữ liệu từ notebook: Tổng cộng 9.050.298 lượt pickup từ 12 file (bao gồm cả file trùng lặp tên nhưng khác nội dung). Dữ liệu FOIL được nhận diện thành công với các trường dispatching_base_number, date, active_vehicles, trips.
+Các trường dữ liệu chính:
+Date/Time: thời điểm đón khách.
+Lat, Lon: tọa độ điểm đón.
+Base: mã cơ sở điều phối.
+active_vehicles: số xe hoạt động.
+trips: số chuyến đi.
+Mục tiêu thực nghiệm: Sử dụng dữ liệu lịch sử để phân tích quy luật nhu cầu, khu vực tập trung khách và hiệu suất khai thác đội xe.
+Giới hạn dữ liệu cần công khai: Bộ dữ liệu không có doanh thu, giá cước, thời gian chờ, thời gian tài xế trực tuyến hay đánh giá hài lòng của khách hàng. Vì vậy, không thể đo trực tiếp lợi nhuận hoặc mức giảm thời gian chờ.
+Slide 10. Thực nghiệm 1 – Phân loại và dự báo nhu cầu
+Bài toán: Dự báo ngày tiếp theo có nhu cầu thấp, trung bình hay cao.
+Phương pháp:
+Truyền thống: Dựa trên số lượt đón ngày trước (lag1) và ngưỡng phân loại từ tập train (phân vị 1/3 và 2/3).
+AI: Random Forest với 250 cây, min_samples_leaf=2, class_weight="balanced", sử dụng các đặc trưng: lag1, lag7, vehicle_lag1, rolling7, weekday, month.
+Kết quả thực nghiệm từ Colab:
+Chỉ số
+Truyền thống
+AI Random Forest
+Accuracy
+0,692
+0,846
+Precision (weighted)
+–
+0,860
+Recall (weighted)
+–
+0,846
+F1-score (weighted)
+–
+0,849
+Chênh lệch Accuracy: AI cao hơn truyền thống +15,38 điểm phần trăm.
+Nhận xét:
+AI Random Forest cải thiện đáng kể khả năng phân loại nhu cầu so với phương pháp ngưỡng truyền thống.
+F1-score 0,849 cho thấy mô hình cân bằng tốt giữa precision và recall trên cả ba lớp nhu cầu.
+Kết quả này phù hợp với cách Uber thực tế tiếp cận bài toán dự báo nhu cầu: sử dụng nhiều đặc trưng lịch sử và thời gian thay vì chỉ dựa vào một tín hiệu đơn lẻ.
+Slide 11. Thực nghiệm 2 – Phân tích khu vực đón khách
+Bài toán: Xác định khu vực nào tập trung nhiều lượt đón khách.
+Phương pháp:
+Truyền thống: Chia bản đồ thành các ô lưới cố định (làm tròn tọa độ đến 2 chữ số thập phân) và đếm số lượt pickup.
+AI: K-Means với 7 cụm, chuẩn hóa tọa độ bằng StandardScaler trước khi phân cụm.
+Kết quả thực nghiệm từ Colab (mẫu 50.000 điểm):
+Chỉ số
+Giá trị
+Số ô lưới truyền thống
+960
+Số cụm AI (K-Means)
+7
+Phân bố điểm mỗi cụm
+Cụm 0: 18.310; Cụm 1: 446; Cụm 2: 1.861; Cụm 3: 1.460; Cụm 4: 5.393; Cụm 5: 707; Cụm 6: 21.823
+Nhận xét:
+K-Means giảm số lượng đơn vị không gian từ 960 ô lưới xuống còn 7 cụm, giúp đơn giản hóa việc ra quyết định điều phối.
+Hai cụm lớn nhất (cụm 0 và cụm 6) chiếm phần lớn số điểm pickup, cho thấy mật độ tập trung cao tại một số khu vực nhất định (khả năng cao là Manhattan và các trung tâm vận chuyển chính).
+Ý nghĩa kinh doanh: Kết quả có thể hỗ trợ xác định khu vực nên ưu tiên bố trí tài xế, nhưng chưa chứng minh rằng Uber đã thực sự bố trí tài xế theo kết quả thực nghiệm của bạn. Trong thực tế, Uber sử dụng hệ thống hexagon (hex-9) để phân vùng không gian và dự báo thu nhập theo từng ô hex, cập nhật mỗi 10 phút .
+Slide 12. Thực nghiệm 3 – Phân tích luật kết hợp và bất thường
+A. Luật kết hợp – Apriori
+Phương pháp:
+Tạo "basket" theo giờ: mỗi giờ là một giao dịch chứa khung thời gian (Đêm/Sáng/Trưa/Chiều/Tối) và top 4 khu vực có nhiều pickup nhất.
+Sử dụng TransactionEncoder, Apriori với min_support=0,01, max_len=3, sau đó lọc luật với confidence ≥ 0,1.
+Kết quả: Notebook chưa hiển thị output cụ thể của phần này (có thể do cell chưa được chạy hoặc output bị cắt). Khi thuyết trình, cần chạy lại cell này để có bảng luật kết hợp với các chỉ số Support, Confidence, Lift.
+Cách diễn giải dự kiến: Một nhóm khu vực có tần suất xuất hiện cao trong một khung giờ nhất định, ví dụ "TG_Tối" đi kèm với "KV_40.75_-73.98" (khu vực Manhattan) với Lift > 1 cho thấy mối liên hệ tích cực giữa khung giờ tối và khu vực trung tâm.
+B. Phát hiện bất thường – Isolation Forest
+Phương pháp:
+Truyền thống: Robust Z-score với ngưỡng |z| > 3,5 (sử dụng median và MAD).
+AI: Isolation Forest với contamination=0,03.
+Kết quả: Notebook chưa hiển thị output cụ thể của phần này trong file được cung cấp. Khi chạy lại, cần ghi nhận:
+Số điểm bất thường phát hiện bởi Robust Z-score.
+Số điểm bất thường phát hiện bởi Isolation Forest.
+Biểu đồ so sánh số lượt pickup theo thời gian với các điểm bất thường được đánh dấu.
+Lưu ý: Số lượng bất thường phát hiện được không đồng nghĩa với số lỗi vận hành thực tế. Vì dữ liệu không có nhãn bất thường chuẩn, bạn chỉ có thể so sánh cách hai phương pháp đánh dấu dữ liệu. Trong thực tế, Uber sử dụng các mô hình phát hiện bất thường để nhận diện gian lận và các sự kiện cực đoan (extreme events) ảnh hưởng đến nhu cầu .
+PHẦN 4. ĐÁNH GIÁ HIỆU QUẢ VÀ KHẢ NĂNG ÁP DỤNG
+Slide 13. So sánh tổng thể và tác động kinh doanh
+Tiêu chí
+Phương pháp truyền thống
+AI / Khai phá dữ liệu
+Kết quả thực nghiệm
+Dự báo nhu cầu
+Ngưỡng từ lag1
+Random Forest
+AI Accuracy 0,846 vs 0,692 (+15,38 điểm %)
+Phân tích khu vực
+Lưới cố định (960 ô)
+K-Means (7 cụm)
+Giảm đáng kể số đơn vị không gian
+Tìm quy luật
+Đếm tần suất
+Apriori
+Cần chạy lại để có kết quả cụ thể
+Phát hiện bất thường
+Robust Z-score
+Isolation Forest
+Cần chạy lại để có kết quả cụ thể
+Phân tích tác động đối với Uber:
+Đối với doanh nghiệp:
+Hỗ trợ dự báo nhu cầu với độ chính xác cao hơn, giúp lập kế hoạch điều phối tài xế hiệu quả hơn.
+Hỗ trợ phân bổ nguồn lực dựa trên phân cụm không gian thay vì lưới cố định.
+Cải thiện khả năng ra quyết định nhờ các luật kết hợp giữa thời gian và khu vực.
+Hỗ trợ phát hiện những biến động bất thường trong hoạt động.
+Đối với khách hàng:
+Có thể tăng khả năng tìm được tài xế trong giờ cao điểm.
+Có thể cải thiện thời gian đón khách nhờ điều phối chính xác hơn.
+Có thể giúp dự đoán thời gian đến chính xác hơn (tương tự DeepETA của Uber).
+Cải thiện trải nghiệm sử dụng dịch vụ tổng thể.
+Phân tách hai loại bằng chứng:
+Bằng chứng từ Uber (tài liệu chính thức): Các ứng dụng thực tế như DeepETA (cải thiện MAE so với XGBoost), Surge Pricing (tăng số tài xế trực tuyến trong giờ cao điểm), Michelangelo (400+ use cases, 15 triệu dự đoán/giây), DeepETT (cải thiện 6% độ chính xác ETA cho chuyến dài) .
+Bằng chứng từ Colab (thực nghiệm của nhóm): Chất lượng dự báo (Accuracy 0,846), kết quả phân cụm (7 cụm từ 960 ô lưới), luật kết hợp và số bất thường trên dữ liệu NYC 2014–2015.
+Không lấy kết quả Colab để kết luận Uber đã tăng doanh thu hoặc giảm thời gian chờ. Kết quả Colab chỉ chứng minh rằng các kỹ thuật AI có thể xử lý hiệu quả dữ liệu tương tự dữ liệu Uber công bố, không phải là bằng chứng về hiệu quả kinh doanh thực tế của Uber.
+Slide 14. Khả năng áp dụng tại Việt Nam và kết luận
+A. Có thể áp dụng tại Việt Nam không?
+Có. Những mô hình tương tự có thể áp dụng cho:
+Grab.
+Be.
+Xanh SM.
+Các doanh nghiệp taxi truyền thống.
+B. Điều kiện cần có
+Dữ liệu GPS và lịch sử chuyến đi đủ lớn (tối thiểu hàng triệu bản ghi để huấn luyện mô hình có ý nghĩa).
+Hệ thống thu thập dữ liệu theo thời gian thực (streaming pipeline).
+Hạ tầng điện toán và lưu trữ (cloud hoặc on-premise có GPU cho deep learning).
+Nhân sự chuyên môn về AI và khoa học dữ liệu.
+Quy định bảo vệ dữ liệu cá nhân và an toàn thông tin (tuân thủ Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân).
+Ngân sách triển khai, bảo trì và đánh giá hiệu quả.
+C. Khó khăn
+Dữ liệu thiếu hoặc không đồng nhất giữa các nền tảng.
+Chi phí triển khai mô hình lớn (đặc biệt là hạ tầng GPU và nhân sự chất lượng cao).
+Khó dự báo khi có sự kiện bất thường (thiên tai, dịch bệnh, sự kiện lớn).
+Tắc đường và đặc điểm giao thông đô thị Việt Nam phức tạp (mật độ xe máy cao, ùn tắc kéo dài, thiếu làn đường riêng).
+Cần đảm bảo thuật toán định giá và phân bổ tài xế minh bạch, hợp lý để tránh phản ứng tiêu cực từ người dùng và tài xế.
+D. Kết luận
+Qua phân tích tài liệu chính thức từ Uber Engineering và kết quả thực nghiệm trên bộ dữ liệu NYC 2014–2015, có thể rút ra các kết luận sau:
+Thứ nhất, Uber đã triển khai thành công AI/ML ở quy mô lớn. Nền tảng Michelangelo là xương sống của hệ thống ML, vận hành hơn 400 use cases, 20.000+ training jobs mỗi tháng và phục vụ 15+ triệu dự đoán mỗi giây . Các ứng dụng cụ thể như DeepETA (dự đoán ETA), DeepETT (dự báo giao thông), Surge Pricing (định giá linh hoạt) và Uber Eats Recommendation đều cho thấy AI không chỉ là thử nghiệm mà là thành phần cốt lõi trong vận hành.
+Thứ hai, các kỹ thuật phân loại, gom cụm, luật kết hợp và phát hiện bất thường đều có thể áp dụng hiệu quả cho dữ liệu Uber. Kết quả thực nghiệm cho thấy Random Forest cải thiện Accuracy từ 0,692 lên 0,846 (+15,38 điểm phần trăm) so với phương pháp ngưỡng truyền thống; K-Means giảm số đơn vị không gian từ 960 ô lưới xuống 7 cụm, giúp đơn giản hóa việc ra quyết định điều phối.
+Thứ ba, tiềm năng áp dụng tại Việt Nam là rõ ràng nhưng không dễ dàng. Các nền tảng như Grab, Be, Xanh SM đã có dữ liệu và hạ tầng tương tự Uber, nhưng cần đầu tư nghiêm túc vào nhân sự, hạ tầng và quy trình để biến dữ liệu thành quyết định kinh doanh. Những thách thức đặc thù của giao thông đô thị Việt Nam (mật độ xe máy, ùn tắc, thiếu dữ liệu giao thông chính thức) đòi hỏi mô hình phải được tinh chỉnh cho phù hợp với bối cảnh địa phương, không thể sao chép nguyên xi từ Uber.
+Hạn chế của nghiên cứu: Bộ dữ liệu thực nghiệm không có doanh thu, giá cước, thời gian chờ hoặc đánh giá khách hàng, do đó không thể đo lường trực tiếp tác động kinh doanh. Các kết quả từ Colab chỉ mang tính minh họa kỹ thuật, không phải là bằng chứng về hiệu quả tài chính của Uber.
